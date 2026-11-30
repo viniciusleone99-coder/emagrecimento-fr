@@ -1989,8 +1989,23 @@ fbq('init', '1082823524772850');
 fbq('track', 'PageView');
 </script>
 <!-- End Meta Pixel Code -->
+<style>
+#age-confirmation{border:0;margin:0;padding:24px;width:100%;max-width:none;height:100%;max-height:none;position:fixed;inset:0;background:#fff;color:#222;font:16px/1.5 Arial,sans-serif;overflow:auto;z-index:2147483647}
+#age-confirmation[open]{display:grid;place-items:center}
+#age-confirmation::backdrop{background:#fff}
+#age-confirmation .age-inner{width:min(100%,420px);text-align:center}
+#age-confirmation h2{font:600 24px/1.3 Arial,sans-serif;margin:0 0 16px}
+#age-confirmation p{font:400 15px/1.5 Arial,sans-serif;color:#666;margin:0 0 24px}
+#age-confirmation button{display:block;width:100%;padding:16px 12px;border:0;border-radius:10px;background:#258743;color:#fff;font:600 16px/1.4 Arial,sans-serif;cursor:pointer}
+#age-confirmation a{display:inline-block;margin-top:12px;padding:10px;color:#777;font:400 12px/1.4 Arial,sans-serif;text-decoration:underline}
+#age-confirmation :focus-visible{outline:3px solid #222;outline-offset:4px}
+</style>
 </head>
 <body>
+<dialog id="age-confirmation" aria-labelledby="age-title" open><div class="age-inner"><h2 id="age-title">Avant de continuer</h2><p>En continuant, vous confirmez avoir 18 ans ou plus.</p><button id="age-accept" type="button">Confirmer et regarder la vidéo</button><a href="https://www.facebook.com/" rel="noreferrer">Non, merci</a></div></dialog>
+<script>
+(function(){const d=document.getElementById('age-confirmation');const old=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';if(typeof d.showModal==='function'){d.removeAttribute('open');d.showModal();}d.addEventListener('cancel',function(e){e.preventDefault()});document.getElementById('age-accept').addEventListener('click',function(){if(typeof d.close==='function')d.close();else d.removeAttribute('open');d.remove();document.documentElement.style.overflow=old;document.dispatchEvent(new Event('age-confirmed'));},{once:true});})();
+</script>
 <!-- Meta Pixel noscript -->
 <noscript><img height="1" width="1" style="display:none" alt=""
 src="https://www.facebook.com/tr?id=1082823524772850&amp;ev=PageView&amp;noscript=1" /></noscript>
@@ -2157,7 +2172,7 @@ src="https://www.facebook.com/tr?id=1082823524772850&amp;ev=PageView&amp;noscrip
                                                                 }
                                                             </style>
 <div class="a-video atomicat-video a-s-d-p8xbbf atomicat-element-container-d58a8db a-video-d58a8db a-r a-e-cont">
-<div style="aspect-ratio:1.77777"><vturb-smartplayer id="vid-6b0c6c38b67bc30044dc213a" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/c042ea0d-e366-417f-b903-726dc83989c3/players/6b0c6c38b67bc30044dc213a/v4/player.js", s.async=!0,document.head.appendChild(s); </script> 
+<div style="aspect-ratio:1.77777"><vturb-smartplayer id="vid-6b0c6c38b67bc30044dc213a" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> document.addEventListener("age-confirmed",function(){var s=document.createElement("script"); s.src="https://scripts.converteai.net/c042ea0d-e366-417f-b903-726dc83989c3/players/6b0c6c38b67bc30044dc213a/v4/player.js", s.async=!0,document.head.appendChild(s);},{once:true}); </script> 
 </div>
 </div>
 </div>
