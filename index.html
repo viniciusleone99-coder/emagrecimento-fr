@@ -1975,20 +1975,72 @@
 <link href="https://images.converteai.net" rel="dns-prefetch"/>
 <link href="https://m3u8.vturb.net" rel="dns-prefetch"/>
 <link href="https://license.vturb.com" rel="dns-prefetch"/>
-<!-- Meta Pixel Code -->
+<!-- Meta Pixel: seulement avec consentement publicitaire -->
 <script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1082823524772850');
-fbq('track', 'PageView');
+(function () {
+  'use strict';
+  var id = '1082823524772850';
+  var key = 'protocole-rose-meta-consent-v1';
+  var started = false;
+  var validFor = 180 * 24 * 60 * 60 * 1000;
+  function savedChoice() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(key));
+      return saved && saved.exp > Date.now() ? saved.choice : null;
+    } catch (_) { return null; }
+  }
+  function save(choice) {
+    try { localStorage.setItem(key, JSON.stringify({choice: choice, exp: Date.now() + validFor})); } catch (_) {}
+  }
+  function startPixel() {
+    if (started) return;
+    started = true;
+    !function(f,b,e,v,n,t,s) {
+      if (f.fbq) return;
+      n = f.fbq = function(){n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);};
+      if (!f._fbq) f._fbq = n;
+      n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+      t = b.createElement(e); t.async = true; t.src = v;
+      s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    var pixel = window.fbq;
+    pixel('set', 'autoConfig', false, id);
+    pixel('init', id);
+    pixel('trackSingle', id, 'PageView');
+    pixel('trackSingle', id, 'ViewContent');
+  }
+  function init() {
+    var panel = document.createElement('section');
+    panel.setAttribute('aria-label', 'Cookies publicitaires');
+    panel.style.cssText = 'position:fixed;bottom:12px;left:12px;right:12px;margin:auto;max-width:440px;box-sizing:border-box;background:white;color:#222;border:1px solid #777;border-radius:8px;padding:12px;box-shadow:0 2px 12px #0003;z-index:10000;font:14px/1.4 system-ui';
+    panel.innerHTML = '<p style="margin:0 0 8px">Avec votre accord, nous utilisons des traceurs Meta pour mesurer nos publicités. Vous pouvez refuser sans perdre l’accès à la vidéo et modifier votre choix à tout moment.</p><p style="margin:0 0 8px"><a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Confidentialité Meta</a></p><div style="display:flex;gap:8px"><button type="button" data-accept style="flex:1;padding:8px">Accepter</button><button type="button" data-refuse style="flex:1;padding:8px">Refuser</button></div>';
+    var options = document.createElement('button');
+    options.type = 'button';
+    options.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9999;padding:5px;background:white;color:#222;font:12px system-ui;border:1px solid #777;border-radius:4px';
+    options.textContent = 'Cookies';
+    options.setAttribute('aria-label','Modifier les préférences de cookies');
+    function show(showPanel) {
+      panel.hidden = !showPanel;
+      options.hidden = showPanel;
+    }
+    options.addEventListener('click', function(){show(true); panel.querySelector('[data-accept]').focus();});
+    panel.querySelector('[data-accept]').addEventListener('click', function(){save('yes'); startPixel(); show(false);});
+    panel.querySelector('[data-refuse]').addEventListener('click', function(){
+      save('no');
+      if (started) {
+        window.fbq('consent', 'revoke');
+        window.location.reload();
+      } else { show(false); }
+    });
+    document.body.appendChild(panel);
+    document.body.appendChild(options);
+    var previous = savedChoice();
+    show(!previous);
+    if (previous === 'yes') startPixel();
+  }
+  document.addEventListener('DOMContentLoaded', init, {once:true});
+})();
 </script>
-<!-- End Meta Pixel Code -->
 <style>
 #age-confirmation{border:0;margin:0;padding:24px;width:100%;max-width:none;height:100%;max-height:none;position:fixed;inset:0;background:#fff;color:#222;font:16px/1.5 Arial,sans-serif;overflow:auto;z-index:2147483647}
 #age-confirmation[open]{display:grid;place-items:center}
@@ -2006,9 +2058,6 @@ fbq('track', 'PageView');
 <script>
 (function(){const d=document.getElementById('age-confirmation');const old=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';if(typeof d.showModal==='function'){d.removeAttribute('open');d.showModal();}d.addEventListener('cancel',function(e){e.preventDefault()});document.getElementById('age-accept').addEventListener('click',function(){if(typeof d.close==='function')d.close();else d.removeAttribute('open');d.remove();document.documentElement.style.overflow=old;document.dispatchEvent(new Event('age-confirmed'));},{once:true});})();
 </script>
-<!-- Meta Pixel noscript -->
-<noscript><img height="1" width="1" style="display:none" alt=""
-src="https://www.facebook.com/tr?id=1082823524772850&amp;ev=PageView&amp;noscript=1" /></noscript>
 
 <div class="a-b-cont">
 <div class="atomicat-container-72457f4 a-s-d-v0bwmn a-b-o-cont a-b-o-cont--legacy-margin">
