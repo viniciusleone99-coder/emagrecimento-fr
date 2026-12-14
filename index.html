@@ -2012,7 +2012,7 @@
   function init() {
     var panel = document.createElement('section');
     panel.setAttribute('aria-label', 'Cookies publicitaires');
-    panel.style.cssText = 'position:fixed;bottom:12px;left:12px;right:12px;margin:auto;max-width:440px;box-sizing:border-box;background:white;color:#222;border:1px solid #777;border-radius:8px;padding:12px;box-shadow:0 2px 12px #0003;z-index:10000;font:14px/1.4 system-ui';
+    panel.style.cssText = 'position:fixed;bottom:0;left:0;right:0;box-sizing:border-box;background:rgba(255,255,255,.96);color:#222;border-top:1px solid #ccc;padding:8px 12px;z-index:10000;font:12px/1.35 system-ui';
     panel.innerHTML = '<p style="margin:0 0 8px">Avec votre accord, nous utilisons des traceurs Meta pour mesurer nos publicités. Vous pouvez refuser sans perdre l’accès à la vidéo et modifier votre choix à tout moment.</p><p style="margin:0 0 8px"><a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Confidentialité Meta</a></p><div style="display:flex;gap:8px"><button type="button" data-accept style="flex:1;padding:8px">Accepter</button><button type="button" data-refuse style="flex:1;padding:8px">Refuser</button></div>';
     var options = document.createElement('button');
     options.type = 'button';
